@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════
+   GHIDBURSA.RO — Design System v2 (Tailwind v4)
+   Dark Fintech Premium Theme — Foxland-Inspired
+   ══════════════════════════════════════════════ */
+
+@theme inline {
+  /* ── Colors ── */
+  --color-bg: #080B0F;
+  --color-bg-raised: #0D1117;
+  --color-bg-card: #111820;
+  --color-bg-card-hover: #161E28;
+  --color-surface: rgba(17, 24, 32, 0.8);
+
+  --color-text: #F0F4F8;
+  --color-text-secondary: #8A9BB0;
+  --color-text-muted: #7B8B9D;
+
+  --color-accent: #00D4FF;
+  --color-accent-dim: rgba(0, 212, 255, 0.1);
+  --color-accent-border: rgba(0, 212, 255, 0.2);
+  --color-accent-glow: rgba(0, 212, 255, 0.35);
+
+  --color-green: #00FF94;
+  --color-green-dim: rgba(0, 255, 148, 0.1);
+  --color-green-border: rgba(0, 255, 148, 0.2);
+
+  --color-gold: #FFB800;
+  --color-gold-dim: rgba(255, 184, 0, 0.1);
+  --color-gold-border: rgba(255, 184, 0, 0.2);
+  --color-gold-glow: rgba(255, 184, 0, 0.35);
+  --color-gold-strong: #FFB800;
+
+  --color-red: #FF4D6D;
+  --color-red-dim: rgba(255, 77, 109, 0.1);
+
+  --color-purple: #B57BFF;
+  --color-purple-dim: rgba(181, 123, 255, 0.1);
+
+  --color-border: rgba(30, 42, 56, 0.6);
+  --color-border-strong: rgba(30, 42, 56, 0.9);
+
+  /* ── Typography ── */
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  /* ── Spacing ── */
+  --spacing-section: clamp(60px, 8vw, 100px);
+  --spacing-inner: clamp(16px, 4vw, 64px);
+
+  /* ── Border radius ── */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  /* ── Shadows ── */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --shadow-glow-accent: 0 0 40px rgba(0, 212, 255, 0.15);
+  --shadow-glow-green: 0 0 40px rgba(0, 255, 148, 0.12);
+
+  /* ── Nav ── */
+  --nav-h: 64px;
+  --ticker-h: 76px;
+
+  /* ── Animations ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 150ms var(--ease-out-expo);
+  --transition-base: 250ms var(--ease-out-expo);
+  --transition-slow: 400ms var(--ease-out-expo);
+}
+
+/* ── Base styles ── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Film grain overlay (Foxland-style) ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(0, 212, 255, 0.25);
+  color: var(--color-text);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.35);
+}
+
+/* ── Focus ring ── */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ══════════════════════════════════════════════
+   Keyframe Animations
+   ══════════════════════════════════════════════ */
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes blob-1 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-80px, 60px) scale(1.15); }
+}
+@keyframes blob-2 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(60px, -40px) scale(1.1); }
+}
+@keyframes blob-3 {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-40px, 60px) scale(0.9); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ── Foxland-style glow pulse ── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.1), 0 0 60px rgba(0, 212, 255, 0.05); }
+  50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.2), 0 0 80px rgba(0, 212, 255, 0.1); }
+}
+
+@keyframes border-glow {
+  0%, 100% { border-color: rgba(0, 212, 255, 0.15); }
+  50% { border-color: rgba(0, 212, 255, 0.35); }
+}
+
+@keyframes gradient-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes text-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes reveal-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes counter-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════════
+   Utility Classes
+   ══════════════════════════════════════════════ */
+
+/* Section container */
+.section-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: var(--spacing-inner);
+  padding-right: var(--spacing-inner);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient text — shimmer effect */
+.gradient-text-animated {
+  background: linear-gradient(
+    90deg,
+    var(--color-accent) 0%,
+    var(--color-green) 25%,
+    var(--color-accent) 50%,
+    var(--color-green) 75%,
+    var(--color-accent) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer 4s linear infinite;
+}
+
+/* Glass card — enhanced with backdrop-blur and refined borders */
+.glass-card {
+  background: rgba(17, 24, 32, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(30, 42, 56, 0.6);
+  border-radius: var(--radius-xl);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.glass-card:hover {
+  background: rgba(17, 24, 32, 0.75);
+  border-color: var(--color-accent-border);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.08);
+}
+
+/* Premium card — Foxland-style with glassmorphism and animated border */
+.premium-card {
+  position: relative;
+  background: rgba(17, 24, 32, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 42, 56, 0.6);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.premium-card:hover {
+  background: rgba(22, 30, 40, 0.8);
+  border-color: var(--color-accent-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 212, 255, 0.05);
+}
+
+/* Tag / Badge */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+}
+.tag-accent {
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent-border);
+}
+.tag-green {
+  background: var(--color-green-dim);
+  color: var(--color-green);
+  border: 1px solid var(--color-green-border);
+}
+.tag-gold {
+  background: linear-gradient(135deg, var(--color-gold-dim) 0%, rgba(255, 184, 0, 0.2) 100%);
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold-border);
+  box-shadow: 0 0 8px var(--color-gold-dim);
+}
+.tag-red {
+  background: var(--color-red-dim);
+  color: var(--color-red);
+}
+.tag-purple {
+  background: var(--color-purple-dim);
+  color: var(--color-purple);
+}
+
+/* Top bar shimmer */
+.card-top-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
+}
+
+/* ══════════════════════════════════════════════
+   Section Dividers — Foxland-style
+   ══════════════════════════════════════════════ */
+
+.section-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-border) 20%, var(--color-accent-border) 50%, var(--color-border) 80%, transparent 100%);
+  margin: 0 auto;
+  max-width: 80%;
+}
+.section-divider::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+/* ══════════════════════════════════════════════
+   Button Enhancements
+   ══════════════════════════════════════════════ */
+
+/* CTA button with glow */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-glow:hover {
+  opacity: 0.92;
+}
+
+/* ══════════════════════════════════════════════
+   Responsive Adjustments
+   ══════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  body::before { opacity: 0.2; }
+  /* Space for mobile bottom nav */
+  body { padding-bottom: 64px; }
+}
+
+/* Shimmer sweep for skeleton loading states */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

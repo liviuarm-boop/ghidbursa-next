@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="42" fill="#080B0F"/>
+  <circle cx="40" cy="96" r="15" fill="#00FF94"/>
+  <text x="64" y="126" font-family="Arial,sans-serif" font-weight="900" font-size="76" fill="#E8EDF2">GB</text>
+</svg>
